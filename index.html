@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Pablo Romero</title>
+<meta name="description" content="Analista de Dados e Revenue Management. Trajetória, formação e dois projetos com demonstrações interativas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  portfólio pessoal de um analista de dados de aviação: sóbrio, denso, com os produtos funcionando
+   IDEA   a trajetória como um painel de partidas de aeroporto; cada projeto é um app que se usa na página
+   PICTURE painel de partidas no topo; abaixo, o Pricing Hub e o painel de load factor rodando com dados fictícios
+   COLOUR verde profundo como campo dominante, lima no painel, coral para o que pede atenção; azul-noite no Radar
+   TYPE   Inter Tight 700 + Inter, JetBrains Mono no painel de partidas e no código
+   LAYOUT faixas de largura total; conteúdo até 1240px; tudo empilha abaixo de 700px */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#10201c,#e8f1ee);--soft:light-dark(#56665f,#9fb3ab);--muted:light-dark(#7a8781,#7f928a);
+  --line:light-dark(#dde5e1,#22332d);--panel:light-dark(#f4f7f5,#12201b);--card:light-dark(#ffffff,#0f1b17);
+  --grid:light-dark(#e3e9e6,#1f2e29);--axis:light-dark(#c3ccc8,#3a4c46);
+  --deep:#00463c;--deeper:#00302a;--lime:#e6f5c8;--coral:#ff6f59;--hi:light-dark(#00463c,#7fd3b9);
+  --a:#ff6f59;--b:#2f6fe0;--c:#0e9e86;
+  --night:#0d2a4f;--rd:light-dark(#1c5cab,#7fb4f0);--rd-soft:light-dark(#e3edfb,#162a44);
+  --c-bsb:light-dark(#2a78d6,#5598e7);--c-ssa:light-dark(#eb6834,#f0835a);--c-p2p:light-dark(#1baf7a,#3cc48f);
+  --neg2:light-dark(#a32b2b,#e06060);--neg:light-dark(#e34948,#f08a88);--mid:light-dark(#d6d5cf,#4a4c51);--pos:light-dark(#5598e7,#86b6ef);--pos2:light-dark(#1c5cab,#b7d3f6);
+  --good:light-dark(#0a7a0a,#5fd35f);--bad:light-dark(#c83434,#f07070);--good-soft:light-dark(#e6f4e6,#16301a);--bad-soft:light-dark(#fbe9e9,#3a1a1a);
+  --code-bg:#0f1720;--code-ink:#d8e1ec;--code-key:#7fb4f0;--code-val:#f3a77f;--code-dim:#7d8a99;
+  --f-head:"Inter Tight",Inter,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--f-head);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+code{font-family:var(--f-mono);font-size:.88em;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sh{font-size:clamp(24px,2.6vw,30px);margin-bottom:10px}
+.lead{font-size:17px;color:var(--soft);max-width:64ch}
+.k-sm{font-size:13px;color:var(--soft)}
+
+/* ---------- topo e perfil ---------- */
+.hero{background:var(--deep);color:#fff}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:36px}
+.topnav b{font-family:var(--f-head);font-size:17px}
+.topnav nav{display:flex;flex-wrap:wrap;gap:4px}
+.topnav nav a{color:#d6ece4;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;align-items:end}
+.intro h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.intro .role{font:600 19px/1.3 var(--f-head);color:var(--lime);margin-top:12px}
+.intro .loc{color:#b9d8cd;font-size:15px;margin-top:6px}
+.intro p.sum{color:#d6ece4;font-size:17px;max-width:62ch}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.pillbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;text-decoration:none;cursor:pointer;font-size:15px}
+.pillbtn:hover{background:rgba(255,255,255,.08)}
+.pillbtn.solid{background:var(--lime);color:var(--deeper);border-color:var(--lime);font-weight:600}
+#copied{font-size:13px;color:var(--lime);min-height:1.2em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.facts li{border-top:1px solid rgba(255,255,255,.28);padding-top:10px;font-size:14px;color:#cfe6dd}
+.facts b{display:block;font:700 26px/1.1 var(--f-head);color:var(--lime);margin-bottom:4px}
+
+/* painel de partidas */
+.board{margin-top:36px;background:#06120f;border-radius:14px;padding:6px 0 10px;box-shadow:0 24px 48px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);font-family:var(--f-mono);color:#e6f5c8}
+.board-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #1c2c27}
+.board-h b{font-family:var(--f-head);font-size:20px;color:#fff;letter-spacing:0}
+.board-h span{font-size:13px;color:#8fb5a8}
+.brow{border-bottom:1px solid #13221e}
+.brow:last-child{border-bottom:0}
+.brow summary{list-style:none;display:grid;grid-template-columns:150px minmax(0,1.2fr) minmax(0,1.4fr) 120px 20px;gap:14px;align-items:center;padding:12px 18px;cursor:pointer;min-height:52px}
+.brow summary::-webkit-details-marker{display:none}
+.brow summary:hover{background:#0c1d18}
+.brow .t{color:#ffd27a;font-size:14px;white-space:nowrap}
+.brow .co{color:#fff;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.brow .rl{color:#b9d8cd;font-size:14px}
+.st-on{color:#06120f;background:var(--lime);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;justify-self:start;white-space:nowrap}
+.st-off{color:#8fb5a8;border:1px solid #2a3d37;border-radius:4px;padding:1px 8px;font-size:12px;justify-self:start;white-space:nowrap}
+.chev{color:#8fb5a8;transition:transform .2s}
+.brow[open] .chev{transform:rotate(90deg)}
+.brow ul{margin:0;padding:2px 18px 16px 182px;display:grid;gap:6px;font-family:Inter,system-ui,sans-serif;font-size:15px;color:#d6ece4;list-style:none}
+.brow li{position:relative;padding-left:16px}
+.brow li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.brow li b{color:#fff}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr);align-items:start}
+  .brow summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .brow .t{grid-column:1/-1}.brow .co{grid-column:1}.brow .rl{grid-column:1/-1;order:5}.brow .chev{display:none}
+  .brow ul{padding:2px 18px 16px}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- índice de projetos ---------- */
+.idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.idx a{display:grid;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+.idx a:hover{border-color:var(--soft)}
+.idx h3{font-size:24px}
+.idx .sw{height:6px;border-radius:3px;width:56px}
+.idx p{color:var(--soft);font-size:15px}
+.idx .tags{display:flex;flex-wrap:wrap;gap:6px}
+.idx .tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+@media(max-width:700px){.idx{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- cabeçalhos dos estudos de caso ---------- */
+.case-top{color:#fff}
+.case-top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.case-top .kicker{font-size:14px;color:#cfe6dd;margin-bottom:10px}
+.case-top h2{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.case-top p.d{margin-top:12px;max-width:62ch;color:#d6ece4;font-size:17px}
+.case-top .facts{margin-top:0}
+.case-top .note{font-size:13px;color:#b9d8cd;margin-top:10px}
+@media(max-width:860px){.case-top .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= PRICING HUB (escopo .hub) ================= */
+.hub-top{background:var(--deep);padding-bottom:28px}
+.hub-stage{background:linear-gradient(var(--deep) 0 120px,var(--bg) 120px);padding-top:0}
+.hub-stage .wrap{max-width:1400px}
+.hub .app{border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 18px 40px rgba(0,30,24,.18);overflow:hidden;display:grid;grid-template-columns:168px minmax(0,1fr);min-height:600px}
+.hub .side{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.hub .brand{font:700 18px/1 var(--f-head);padding:4px 10px 16px}
+.hub .brand span{font-weight:500;color:var(--soft)}
+.hub .nav{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px;font-weight:500}
+.hub .nav:hover{background:color-mix(in srgb,var(--hi) 10%,transparent)}
+.hub .nav[aria-current=true]{background:var(--deep);color:#fff}
+.hub .main{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.hub .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.hub .bar label{display:grid;gap:2px;font-size:13px;color:var(--soft)}
+.hub .bar select,.hub .bar input{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px;font-size:16px}
+.hub .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px;margin-left:auto}
+.hub .seg:empty{display:none}
+.hub .seg button{border:0;background:none;padding:7px 12px;border-radius:7px;cursor:pointer;min-height:36px;font-size:14px}
+.hub .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.hub .hint{font-size:13px;color:var(--soft);margin:0}
+.hub .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hub .card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.hub .card h3{font-size:15px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.hub .dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.hub .est{font-size:12px;color:var(--soft);font-weight:500;letter-spacing:0}
+.hub table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.hub .cols table{font-size:12.5px}
+.hub th,.hub td{padding:3px;text-align:right;white-space:nowrap}
+.hub th:first-child,.hub td:first-child{text-align:left}
+.hub thead th{color:var(--soft);font-weight:500;border-bottom:1px solid var(--line)}
+.hub .esc{table-layout:fixed}.hub .esc th{text-align:left;font-weight:500}.hub .esc tbody th{color:var(--ink);font-weight:600;width:24px}.hub .esc thead th:first-child{width:24px}.hub .esc td.l{text-align:left}.hub .esc td.r{text-align:right}.hub .esc tbody tr:hover{background:var(--panel)}
+.hub .up{background:#c9f0e3;color:#06392e;border-radius:4px;padding:0 4px}
+.hub .dn{background:#ffd7d0;color:#5a1408;border-radius:4px;padding:0 4px}
+.hub .nw{background:#dbe4ff;color:#102a6b;border-radius:4px;padding:0 4px}
+.hub .hm td.c{color:#0b2a24;font-size:11px;text-align:center;border:1px solid var(--bg)}
+.hub .hm td.z{background:color-mix(in srgb,var(--coral) 30%,var(--bg))}
+.hub .sum th,.hub .sum td{padding:4px 8px}
+.hub .sum .lab{color:var(--soft)}
+.hub .pick{border:1px dashed var(--soft);background:none;border-radius:5px;padding:1px 6px;cursor:pointer;font:inherit}
+.hub .pick[aria-pressed=true]{background:var(--deep);color:#fff;border-style:solid}
+.hub .out{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.hub .out h3{font-size:15px;margin-bottom:6px}
+.hub .btn{border:0;border-radius:8px;background:var(--deep);color:#fff;padding:9px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.hub .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.hub .btn:disabled{opacity:.5;cursor:default}
+.hub .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hub .fb input[type=checkbox]{width:18px;height:18px;accent-color:var(--deep)}
+.hub .fb tr.on td{background:color-mix(in srgb,var(--lime) 55%,transparent)}
+.hub .rep{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hub .rep div{border-radius:12px;background:var(--panel);border:1px solid var(--line);min-height:110px;display:grid;place-content:center;text-align:center;padding:12px}
+.hub .rep b{font:700 20px/1.1 var(--f-head)}
+.hub .rep span{font-size:13px;color:var(--soft)}
+.hub .toast{font-size:13px;color:var(--hi);min-height:1.2em;margin:0}
+@media(max-width:980px){.hub .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hub .app{grid-template-columns:minmax(0,1fr)}.hub .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.hub .brand{display:none}.hub .nav{flex:none}.hub .seg{margin-left:0}.hub .main{padding:14px 12px}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.mods li{border-top:2px solid var(--hi);padding-top:10px}
+.mods b{display:block;font:700 18px/1.2 var(--f-head);margin-bottom:4px}
+.mods span{font-size:15px;color:var(--soft)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.flow .st{padding:16px 18px 18px;border-top:6px solid var(--deep);background:var(--panel)}
+.flow .st+.st{border-left:1px solid var(--line)}
+.flow .st:nth-child(2){border-top-color:var(--c)}.flow .st:nth-child(3){border-top-color:var(--b)}.flow .st:nth-child(4){border-top-color:var(--coral)}
+.flow .st small{color:var(--soft);font-size:13px}
+.flow .st b{display:block;font:700 18px/1.2 var(--f-head);margin:4px 0 6px}
+.flow .st p{font-size:15px}
+.flow .st svg{display:block;margin-bottom:10px}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:0;padding:0;list-style:none}
+.dec li{font-size:15px;color:var(--soft)}
+.dec b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.stack-t{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.stack-t li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow .st:nth-child(3){border-left:0}.dec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two,.mods{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}.flow .st+.st{border-left:0}}
+
+/* ================= RADAR DE LOAD FACTOR (escopo .rd) ================= */
+.rd-top{background:var(--night)}
+.rd-top .facts b{color:#b7d3f6}
+.rd .pass{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.rd .pass-top{display:flex;justify-content:space-between;align-items:flex-end;padding:16px 18px 12px;gap:12px}
+.rd .iata{font:800 40px/1 var(--f-head)}
+.rd .pass-mid{flex:1;text-align:center;color:var(--muted);font-size:13px}
+.rd .pass-mid .ln{height:1px;background:var(--axis);margin:8px 0}
+.rd .pass-fares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px dashed var(--axis)}
+.rd .pass-fares div{padding:10px 14px;border-right:1px dashed var(--axis)}
+.rd .pass-fares div:last-child{border-right:0}
+.rd .pass-fares small{display:block;color:var(--muted);font-size:13px}
+.rd .pass-fares b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd .pass-attrs{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13px;padding:12px 18px;line-height:1.7;overflow-x:auto;white-space:pre}
+.rd .k{color:var(--code-key)}.rd .v{color:var(--code-val)}.rd .d{color:var(--code-dim)}
+.rd .pass-lf{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.rd .meter{flex:1;height:8px;background:var(--panel);border-radius:99px;overflow:hidden;position:relative}
+.rd .meter i{position:absolute;inset:0 auto 0 0;background:var(--rd);border-radius:99px}
+.rd .meter em{position:absolute;top:0;bottom:0;width:2px;background:var(--soft)}
+.rd-body .blk{margin-top:48px}
+.rd-body .blk:first-child{margin-top:0}
+.rd .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.rd .formula{width:100%;border-collapse:collapse;font-size:15px}
+.rd .formula th,.rd .formula td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rd .formula th{font-weight:500;color:var(--soft);font-size:13px}
+.rd .picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rd .chip{font-size:14px;padding:8px 12px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.rd .chip:hover{border-color:var(--axis)}
+.rd .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rd .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.rd pre.code{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13px;line-height:1.7;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0;white-space:pre}
+.rd pre.b64{white-space:pre-wrap;word-break:break-all}
+.rd .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.rd .metric{background:var(--panel);border-radius:8px;padding:10px 12px}
+.rd .metric small{display:block;color:var(--muted);font-size:13px;font-family:var(--f-mono)}
+.rd .metric b{font:700 22px/1.2 var(--f-head);white-space:nowrap}
+.rd .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
+.rd .badge.ok{background:var(--good-soft);color:var(--good)}
+.rd .badge.fail{background:var(--bad-soft);color:var(--bad)}
+.rd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.rd .toggle{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);cursor:pointer;min-height:40px}
+.rd .toggle input{width:18px;height:18px;accent-color:var(--rd)}
+.rd .btn{font-weight:600;font-size:15px;padding:9px 14px;min-height:42px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.rd .btn.ghost{background:transparent;color:var(--ink)}
+.rd .legs{display:grid;gap:10px;margin-top:12px}
+.rd .leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border-radius:8px;padding:10px 14px}
+.rd .leg .fn{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
+.rd .leg .route{font:700 19px/1.2 var(--f-head)}
+.rd .leg small{color:var(--muted);font-size:13px}
+.rd .lbl{font-size:13px;color:var(--soft);margin:14px 0 6px}
+.rd .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.rd .stage{position:relative;padding:16px;border:1px solid var(--line);background:var(--card)}
+.rd .stage:first-child{border-radius:12px 0 0 12px}.rd .stage:last-child{border-radius:0 12px 12px 0}
+.rd .stage+.stage{border-left:0}
+.rd .stage small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.rd .stage b{display:block;font:700 17px/1.2 var(--f-head);margin-bottom:6px}
+.rd .stage p{font-size:14px;color:var(--soft)}
+.rd .stage code{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.rd .schema{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.rd .tbl{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.rd .tbl b{font-family:var(--f-mono);font-size:13px}
+.rd .tbl.fact{border-color:var(--rd);background:var(--rd-soft)}
+.rd .tbl span{display:block;color:var(--soft)}
+.rd .dash{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.rd .dash-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.rd .dash-bar .left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rd select,.rd input[type=search]{font-size:16px;padding:6px 10px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.rd input[type=search]{width:220px;max-width:100%}
+.rd .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rd .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rd .kpi small{display:block;color:var(--muted);font-size:13px}
+.rd .kpi b{display:block;font:700 clamp(22px,2.4vw,28px)/1.15 var(--f-head);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd .kpi span{font-size:13px;color:var(--soft)}
+.rd .charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.rd .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px}
+.rd .chart h3{font:600 15px/1.3 Inter,sans-serif;letter-spacing:0}
+.rd .chart .sub{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.rd .chart svg{display:block;width:100%;height:auto}
+.rd .chart svg text{fill:var(--muted);font-family:Inter,sans-serif;font-size:11px}
+.rd .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft);margin-top:6px}
+.rd .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rd .grid-line{stroke:var(--grid)}.rd .axis-line{stroke:var(--axis)}
+.rd table.legs-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.rd table.legs-t th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rd table.legs-t th button{all:unset;cursor:pointer}
+.rd table.legs-t th button:focus-visible{outline:2px solid var(--rd)}
+.rd table.legs-t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rd table.legs-t .r{text-align:right}
+.rd .pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px}
+.rd .tbl-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.rd .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rd .note{background:var(--panel);border-radius:12px;padding:16px}
+.rd .note b{display:block;font:700 17px/1.25 var(--f-head)}
+.rd .note p{color:var(--soft);font-size:15px;margin-top:6px}
+.rd .decs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.rd .decs div{border-top:2px solid var(--rd);padding-top:10px}
+.rd .decs b{display:block;font:700 18px/1.25 var(--f-head)}
+.rd .decs p{color:var(--soft);font-size:15px;margin-top:6px}
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:240px;line-height:1.4;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.rd .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rd .schema{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.rd .charts,.rd .decs{grid-template-columns:minmax(0,1fr)}.rd .notes{grid-template-columns:minmax(0,1fr)}
+  .rd .pipe{grid-template-columns:minmax(0,1fr)}.rd .stage,.rd .stage:first-child,.rd .stage:last-child{border-radius:0;border-left:1px solid var(--line)}
+  .rd .stage:first-child{border-radius:12px 12px 0 0}.rd .stage:last-child{border-radius:0 0 12px 12px}.rd .stage+.stage{border-top:0}}
+@media(max-width:600px){.rd .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rd .metrics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rd .iata{font-size:32px}}
+
+/* ---------- formação e habilidades ---------- */
+.edu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 56px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl li:first-child{padding-top:0}
+.tl .when{font-family:var(--f-mono);font-size:13px;color:var(--soft);padding-top:3px}
+.tl b{display:block;font:600 17px/1.3 var(--f-head)}
+.tl span{color:var(--soft);font-size:15px}
+.skills{display:grid;gap:18px}
+.skills h3{font:600 15px/1.3 Inter,sans-serif;color:var(--soft);letter-spacing:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--panel)}
+.chips span.lv{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 12%,var(--bg))}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.foot{background:var(--deep);color:#d6ece4}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.foot h2{font-size:clamp(28px,3.4vw,40px);color:#fff}
+.foot p{margin-top:8px;max-width:58ch}
+.foot small{display:block;margin-top:28px;font-size:13px;color:#a9cbbf;grid-column:1/-1}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ============ PERFIL ============ -->
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="topnav">
+      <b>Pablo Romero</b>
+      <nav aria-label="Seções">
+        <a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
+      </nav>
+    </div>
+    <div class="intro">
+      <div>
+        <h1>Pablo Romero</h1>
+        <div class="role">Analista de Dados · Revenue Management · Data Science &amp; AI</div>
+        <div class="loc">Pablo Henrique Romero dos Santos · São Paulo, SP · Inglês e espanhol avançados</div>
+      </div>
+      <div>
+        <p class="sum">Economista pela PUC-SP, mestrando em Economia com ênfase em machine learning, estatística aplicada e econometria, e pós-graduando em IA e Big Data pelo ICMC-USP. Construo soluções analíticas de ponta a ponta com Python, SQL, R, Databricks e Power BI: coleta e tratamento de dados, ETL, modelagem dimensional, automação e dashboards usados por gestão, diretoria e times internacionais.</p>
+        <div class="contact">
+          <a class="pillbtn solid" href="https://www.linkedin.com/in/pablo-romero-cea-862b6220b/" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="pillbtn" id="copyMail" type="button">pabletaromero@gmail.com · copiar</button>
+          <span id="copied" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>+10%</b>de rentabilidade nos mercados do cluster de Salvador sob minha gestão</li>
+      <li><b>60 → 10 min</b>para reagir a movimentos tarifários da concorrência com o Pricing Terminal</li>
+      <li><b>3 países</b>no dashboard que virou o reporte oficial de KPIs ambientais da LATAM</li>
+    </ul>
+
+    <div class="board" id="trajetoria" aria-label="Trajetória profissional">
+      <div class="board-h"><b>Trajetória</b><span>toque numa linha para ver os detalhes</span></div>
+      <div id="boardRows"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROJETOS ============ -->
+<section class="band" id="projetos">
+  <div class="wrap">
+    <h2 class="sh">Projetos</h2>
+    <p class="lead">Dois produtos de dados para revenue management de companhias aéreas, recriados aqui para demonstração. Os dois funcionam na página: use os filtros, clique nas tarifas, abra os voos.</p>
+    <div class="idx">
+      <a href="#pricing-hub"><span class="sw" style="background:var(--deep)"></span><h3>Pricing Hub</h3><p>A planilha de tarifas da concorrência virou um app no navegador: tarifários lado a lado, aplicação por antecedência e reação em lote com arquivo de publicação.</p><span class="tags"><span>React</span><span>Vite</span><span>CSV/XLSX em fluxo</span></span></a>
+      <a href="#radar"><span class="sw" style="background:var(--night)"></span><h3>Radar de Load Factor</h3><p>Coleta de tarifas e da ocupação real de cada voo direto do HTML, modelo em esquema estrela e painel que compara cada perna com a curva de vendas.</p><span class="tags"><span>Python</span><span>Selenium</span><span>pandas</span><span>Streamlit</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING HUB ============ -->
+<div id="pricing-hub">
+<header class="band case-top hub-top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Projeto 1 · Produto interno de pricing</div>
+      <h2>Pricing Hub: a planilha de tarifas virou um app</h2>
+      <p class="d">Um hub para analistas de pricing compararem tarifas com a concorrência, verem onde cada tarifa está sendo aplicada e publicarem reações, num só lugar e no navegador.</p>
+    </div>
+    <div>
+      <ul class="facts">
+        <li><b>3</b>companhias lado a lado</li>
+        <li><b>~5 s</b>para ler 154 mil linhas</li>
+        <li><b>1 clique</b>para gerar o arquivo de publicação</li>
+      </ul>
+      <div class="note">Demonstração com companhias fictícias e dados sintéticos.</div>
+    </div>
+  </div>
+</header>
+<section class="band hub-stage hub" aria-label="Demonstração do Pricing Hub">
+  <div class="wrap">
+    <div class="app">
+      <nav class="side" aria-label="Menu do app">
+        <div class="brand">Pricing<span>Hub</span></div>
+        <button class="nav" data-v="tar" aria-current="true">Tarifários</button>
+        <button class="nav" data-v="apl">Aplicação</button>
+        <button class="nav" data-v="fb">Farebasis</button>
+        <button class="nav" data-v="rep">Reports</button>
+      </nav>
+      <div class="main">
+        <div class="bar">
+          <label for="f-ent">Entidade<select id="f-ent"></select></label>
+          <label for="f-mkt">Mercado<select id="f-mkt"></select></label>
+          <div class="seg" id="seg"></div>
+        </div>
+        <div id="view"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h3 class="sh">O problema: uma planilha que fazia tudo e não escalava</h3>
+      <p class="lead">O time de pricing acompanhava tarifas da concorrência numa planilha com consultas, tabelas dinâmicas e macros. Cada atualização levava minutos, o arquivo passava de 200 MB, só uma pessoa por vez conseguia usar, e reagir a um concorrente exigia selecionar células e rodar uma macro.</p>
+      <p class="lead" style="margin-top:12px">O hub mantém as mesmas regras de negócio e leva tudo para uma interface que qualquer analista abre no navegador.</p>
+    </div>
+    <ul class="mods">
+      <li><b>Tarifários</b><span>Menor tarifa por classe e antecedência, por estrutura tarifária, com as três companhias lado a lado e visões de variação e dia contra dia.</span></li>
+      <li><b>Aplicação</b><span>Onde cada tarifa está sendo vendida: participação por faixa de antecedência num mapa de calor, com o resumo da tarifa mais aplicada.</span></li>
+      <li><b>Farebasis</b><span>Cada fare basis observado, com o menor preço em cada captura. Filtra por trecho ou por caractere e permite reagir em lote.</span></li>
+      <li><b>Reports</b><span>Painéis de BI e relatórios externos num só menu, abertos dentro do app ou na ferramenta de origem.</span></li>
+    </ul>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h3 class="sh">Como funciona: quatro etapas, tudo no navegador</h3>
+    <div class="flow">
+      <div class="st"><svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="2" y="6" width="30" height="32" rx="3" fill="var(--deep)"/><rect x="22" y="2" width="30" height="32" rx="3" fill="var(--c)"/><path d="M28 12h18M28 18h18M28 24h12" stroke="#fff" stroke-width="2"/></svg><small>Entrada</small><b>Capturas de preço</b><p>CSV e planilhas Excel de dois fornecedores, lidos aos poucos, sem servidor. Arquivos de centenas de MB abrem em segundos.</p></div>
+      <div class="st"><svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><circle cx="14" cy="20" r="11" fill="var(--c)"/><circle cx="40" cy="20" r="11" fill="var(--deep)"/><path d="M8 20h12M34 20h12M40 14v12" stroke="#fff" stroke-width="2.4"/></svg><small>Regras</small><b>Mesma lógica da planilha</b><p>Antecedência, classe, mercado, descontos por companhia e decodificação de fare basis em estrutura tarifária.</p></div>
+      <div class="st"><svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="2" y="24" width="10" height="14" fill="var(--b)"/><rect x="16" y="14" width="10" height="24" fill="var(--b)" opacity=".75"/><rect x="30" y="6" width="10" height="32" fill="var(--b)" opacity=".55"/><rect x="44" y="18" width="10" height="20" fill="var(--b)" opacity=".4"/></svg><small>Visões</small><b>Tarifário, aplicação, fare basis</b><p>Filtros ligados entre si, como segmentações: escolher uma entidade reduz a lista de mercados.</p></div>
+      <div class="st"><svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="6" y="2" width="34" height="36" rx="3" fill="var(--coral)"/><path d="M14 12h18M14 18h18M14 24h10" stroke="#fff" stroke-width="2"/><path d="M42 22l10 0m-4-4l4 4-4 4" stroke="var(--ink)" stroke-width="2.4" fill="none"/></svg><small>Saída</small><b>Arquivo de publicação</b><p>A tarifa escolhida recebe undercut e arredondamento e sai no layout que o sistema de distribuição espera.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h3 class="sh">Decisões de produto e de interface</h3>
+    <ul class="dec">
+      <li><b>Fiel às regras, livre no layout</b>Os números batem com a planilha original; a forma mudou: companhias lado a lado em cada estrutura, em vez de tabelas dinâmicas separadas.</li>
+      <li><b>Filtros no endereço da página</b>Um link copiado abre a mesma análise para um colega, e a seleção acompanha a troca de tela.</li>
+      <li><b>Reagir sem macro</b>Clicar numa tarifa do resumo ou marcar linhas de fare basis já calcula a tarifa nova, com undercut e arredondamento para terminar em ,9.</li>
+      <li><b>Leitura em fluxo</b>Os arquivos são lidos em pedaços e as linhas repetidas são agregadas com contagem, para caber na memória do navegador.</li>
+      <li><b>Comparação explícita</b>A visão de variações diz quais dois arquivos está comparando, em vez de supor qual captura é a anterior.</li>
+      <li><b>Acessível e responsivo</b>Tabelas com cabeçalhos de verdade, foco visível, tema claro e escuro, e uso possível no celular.</li>
+    </ul>
+    <ul class="stack-t" aria-label="Tecnologias do Pricing Hub">
+      <li>React 18</li><li>Vite</li><li>React Router</li><li>CSS com variáveis</li><li>Leitor de CSV e XLSX próprio</li><li>Gerador de XLSX próprio</li><li>Sem servidor, com API opcional</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<!-- ============ RADAR ============ -->
+<div id="radar" class="rd">
+<header class="band case-top rd-top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Projeto 2 · Engenharia de dados e revenue management</div>
+      <h2>Radar de Load Factor: a ocupação do voo já estava na página de tarifas</h2>
+      <p class="d">Um coletor em Selenium lê as tarifas publicadas da Ipê Linhas Aéreas (companhia fictícia), extrai a ocupação real de cada perna direto do HTML e alimenta um modelo em pandas e um painel Streamlit que compara cada voo com a curva de vendas esperada para a sua antecedência.</p>
+      <ul class="facts" id="rdStats" style="margin-top:24px"></ul>
+    </div>
+    <div>
+      <div class="pass" aria-label="Exemplo de cartão de voo com atributos de ocupação">
+        <div class="pass-top">
+          <div><div class="iata">BSB</div><small style="color:var(--muted)">06:10</small></div>
+          <div class="pass-mid">IP 3120 · E195-E2<div class="ln"></div>direto · 2h40</div>
+          <div style="text-align:right"><div class="iata">REC</div><small style="color:var(--muted)">08:50</small></div>
+        </div>
+        <div class="pass-fares">
+          <div><small>Leve</small><b>R$ 689,90</b></div>
+          <div><small>Clássica</small><b>R$ 849,90</b></div>
+          <div><small>Plus</small><b>R$ 1.129,90</b></div>
+        </div>
+<div class="pass-attrs"><span class="d">&lt;div class="flight-card__info"</span>
+  <span class="k">data-leg-capacity</span>=<span class="v">"136"</span>
+  <span class="k">data-leg-lid</span>=<span class="v">"144"</span>
+  <span class="k">data-leg-sold</span>=<span class="v">"104"</span>
+  <span class="k">data-leg-remaining-seats</span>=<span class="v">"40"</span><span class="d">&gt;</span></div>
+        <div class="pass-lf">
+          <small style="color:var(--muted);white-space:nowrap">Load factor</small>
+          <div class="meter" title="104 vendidos de 136 assentos"><i style="width:76.5%"></i><em style="left:94.4%"></em></div>
+          <b class="num">76,5%</b>
+        </div>
+      </div>
+      <div class="note">O que o passageiro vê, e o que o HTML carrega. O traço na barra é o limite autorizado de venda, acima da cabine por causa do overbooking.</div>
+    </div>
+  </div>
+</header>
+
+<section class="band rd-body">
+  <div class="wrap">
+    <div class="blk">
+      <h3 class="sh">Ocupação sem mapa de assentos</h3>
+      <p class="lead" style="margin-bottom:18px">A primeira versão estimava a ocupação contando assentos livres no mapa, que mostra o que está à venda e não o que foi vendido. No DOM havia quatro atributos no cartão de cada voo que fecham entre si: <code>vendidos + restantes = lid</code>. É número de venda, não inferência.</p>
+      <div class="two" style="gap:20px">
+        <div class="panel">
+          <div class="scroll">
+          <table class="formula">
+            <thead><tr><th>Medida</th><th>Fórmula</th><th>Para que serve</th></tr></thead>
+            <tbody>
+              <tr><td><code>load_factor</code></td><td><code>sold / capacity</code></td><td>Ocupação da cabine, no sentido usual.</td></tr>
+              <tr><td><code>load_factor_lid</code></td><td><code>sold / lid</code></td><td>Quanto do estoque autorizado já saiu: o corte do revenue management.</td></tr>
+              <tr><td><code>overbooking</code></td><td><code>lid − capacity</code></td><td>Assentos vendidos além da cabine física.</td></tr>
+              <tr><td><code>ocupacao_consistente</code></td><td><code>sold + remaining == lid</code></td><td>Selo de qualidade da linha. Se falha, a perna não entra na análise.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <div class="panel">
+          <b style="font:700 17px/1.3 var(--f-head)">Inspetor de cartão</b>
+          <p class="k-sm" style="margin:4px 0 12px">Escolha um voo da coleta fictícia e veja o que o parser lê.</p>
+          <div class="picker" id="inspPicker" role="group" aria-label="Voos de exemplo"></div>
+          <pre class="code" id="inspCode"></pre>
+          <div class="metrics" id="inspMetrics"></div>
+          <div class="row">
+            <label class="toggle" for="corrupt"><input type="checkbox" id="corrupt"> Simular leitura errada de <code>data-leg-sold</code></label>
+            <span id="inspBadge"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3 class="sh">O id do cartão carrega o itinerário inteiro</h3>
+      <p class="lead" style="margin-bottom:18px">O notebook original dependia de XPath posicional, que quebrava a cada busca. O <code>id</code> de cada cartão é base64 e decodifica para o itinerário completo: voos, aeroportos, horários e conexões, com pernas separadas por <code>^</code>.</p>
+      <div class="panel">
+        <div class="row" style="margin-top:0">
+          <b style="font:700 17px/1.3 var(--f-head)">Decodificador</b>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn ghost" id="b64Other" type="button">Outro cartão</button>
+            <button class="btn" id="b64Go" type="button">Decodificar</button>
+          </div>
+        </div>
+        <p class="lbl">id do cartão, em base64</p>
+        <pre class="code b64" id="b64In"></pre>
+        <div id="b64Out" hidden>
+          <p class="lbl">Texto decodificado (␡ é o separador 0x7F)</p>
+          <pre class="code b64" id="b64Raw"></pre>
+          <div class="legs" id="b64Legs"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3 class="sh">Da busca no site ao painel</h3>
+      <p class="lead" style="margin-bottom:18px">Cada etapa grava o que produziu antes de passar adiante. O HTML bruto fica salvo, então dá para reprocessar o histórico inteiro quando o parser evolui, sem repetir nenhuma busca.</p>
+      <div class="pipe">
+        <div class="stage"><small>Coleta</small><b>Selenium</b><p>Preenche origem, destino e data e clica em "Ver mais" até a lista parar de crescer.</p><code>flow/search.py</code></div>
+        <div class="stage"><small>Bruto</small><b>HTML salvo</b><p>Um arquivo por busca, com a data da coleta no nome para o ADVP sair certo no reprocessamento.</p><code>data/raw/*.html</code></div>
+        <div class="stage"><small>Parsing</small><b>BeautifulSoup</b><p>Decodifica o id, lê os atributos de ocupação, normaliza famílias tarifárias e preço em reais.</p><code>parsing/*.py</code></div>
+        <div class="stage"><small>Modelo</small><b>pandas</b><p>Esquema estrela em CSV e Parquet, curva de load por coorte, pickup entre coletas.</p><code>tools/preparar_dados.py</code></div>
+        <div class="stage"><small>Consumo</small><b>Streamlit</b><p>Sete páginas e upload da coleta da semana, com validação antes de gravar.</p><code>painel/app.py</code></div>
+      </div>
+      <div class="schema" aria-label="Tabelas do modelo">
+        <div class="tbl fact"><b>fVoos</b><span>Uma linha por perna por coleta: capacidade, lid, vendidos, LF, gap e projeção.</span></div>
+        <div class="tbl fact"><b>fItinerarios</b><span>Uma linha por itinerário: voos, paradas, horários e tarifa.</span></div>
+        <div class="tbl"><b>dCurva</b><span>Fator da curva por cluster e faixa de ADVP, transversal e longitudinal.</span></div>
+        <div class="tbl"><b>dRota · dCluster · dADVP · dCalendario · dColeta</b><span>Dimensões de rota, mercado, antecedência, data e coleta.</span></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3 class="sh">O painel, com uma coleta fictícia</h3>
+      <p class="lead" style="margin-bottom:18px">Recriação das páginas principais do dashboard, com 12 mercados, nove antecedências e três clusters. Filtre por cluster ou mercado e tudo recalcula; passe o cursor nos gráficos para ver os valores.</p>
+      <div class="dash">
+        <div class="dash-bar">
+          <div class="left" id="clusterChips" role="group" aria-label="Filtrar por cluster"></div>
+          <div class="left"><label for="mktSel" class="k-sm">Mercado</label><select id="mktSel"></select></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="charts">
+          <div class="chart"><h3>Curva de load por antecedência</h3><p class="sub">LF ponderado por assento, da venda antecipada até a véspera.</p><div id="chLine"></div><div class="legend" id="lgLine"></div></div>
+          <div class="chart"><h3>Pernas em torno da curva</h3><p class="sub">Gap entre o LF da perna e o LF esperado do seu coorte, em pontos percentuais.</p><div id="chHist"></div>
+            <div class="legend"><span><i style="background:var(--neg2)"></i>muito abaixo</span><span><i style="background:var(--neg)"></i>abaixo</span><span><i style="background:var(--mid)"></i>na curva</span><span><i style="background:var(--pos)"></i>acima</span><span><i style="background:var(--pos2)"></i>muito acima</span></div></div>
+          <div class="chart"><h3>Mercado × antecedência</h3><p class="sub">Load factor por célula; quanto mais escuro, mais cheio.</p><div id="chHeat" class="scroll"></div></div>
+          <div class="chart"><h3>Tarifa × ocupação</h3><p class="sub">Menor tarifa publicada de cada perna contra o seu load factor.</p><div id="chScatter"></div><div class="legend" id="lgScatter"></div></div>
+        </div>
+        <div class="chart">
+          <div class="row" style="margin-top:0">
+            <div><h3>Pernas em detalhe</h3><p class="sub" style="margin-bottom:0">Uma linha por perna. Clique nos cabeçalhos para ordenar.</p></div>
+            <input type="search" id="legSearch" placeholder="Buscar voo ou rota" aria-label="Buscar voo ou rota">
+          </div>
+          <div class="scroll" style="margin-top:8px"><table class="legs-t" id="legTable"></table></div>
+          <div class="tbl-foot"><span id="legCount"></span><span>Dados fictícios · coleta de 20/08/2026</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3 class="sh">Decisões que mudam a leitura do número</h3>
+      <div class="decs">
+        <div><b>Deduplicar antes de agregar</b><p>O LF é atributo do voo e se repete em cada família tarifária. Somar sem deduplicar conta a mesma cabine três vezes.</p></div>
+        <div><b>O gap agregado é ≈ 0 por construção</b><p>O LF esperado de uma perna é o do seu coorte, então no coorte inteiro os dois se cancelam. Na demo, com "Todos", o gap fica perto de zero; filtre um mercado e ele passa a informar.</p></div>
+        <div><b>A segunda coleta destrava a curva boa</b><p>Com uma coleta, a curva é transversal e mistura ADVP com dia da semana. A partir da segunda, o pipeline segue a mesma cabine e calcula a curva longitudinal e o pickup.</p></div>
+        <div><b>Cores validadas, não escolhidas no olho</b><p>As cores de cluster passaram num validador em todos os pares, inclusive para daltonismo. Cor segue a entidade: filtrar SSA não repinta P2P.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3 class="sh">O que a automação ensinou</h3>
+      <div class="notes">
+        <div class="note"><b>Um navegador por busca</b><p>A SPA guardava a busca anterior em estado interno. Abrir limpo custa segundos e elimina a classe inteira de erro.</p></div>
+        <div class="note"><b>Banner removido do DOM</b><p>Mesmo aceito, o banner de cookies deixava uma camada que interceptava cliques. Remover o nó resolveu.</p></div>
+        <div class="note"><b>"Ver mais" até estabilizar</b><p>A parada é pelo número de cartões parar de crescer, não pelo botão sumir.</p></div>
+        <div class="note"><b>Submit pelo texto do botão</b><p>Contar TAB até o botão dependia do formulário. Localizar "Buscar" pelo texto acabou com as buscas que não submetiam.</p></div>
+        <div class="note"><b>Cadência de 8 a 16 s</b><p>Intervalo aleatório entre buscas, para não sobrecarregar o site nem disparar bloqueio.</p></div>
+        <div class="note"><b>Upload validado</b><p>A planilha só entra na pasta de coletas se abrir, tiver as colunas obrigatórias e uma data legível.</p></div>
+      </div>
+      <ul class="stack-t" aria-label="Tecnologias do Radar">
+        <li>Python 3.11</li><li>Selenium 4</li><li>BeautifulSoup</li><li>pandas</li><li>Parquet</li><li>Streamlit</li><li>Plotly</li><li>pytest · 130 testes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ FORMAÇÃO E HABILIDADES ============ -->
+<section class="band" id="formacao" style="background:var(--panel)">
+  <div class="wrap edu">
+    <div>
+      <h2 class="sh">Formação</h2>
+      <ul class="tl">
+        <li><span class="when">2025</span><div><b>Bacharelado em Ciências Econômicas</b><span>Pontifícia Universidade Católica de São Paulo</span></div></li>
+        <li><span class="when">até 07/2027</span><div><b>Mestrado em Economia</b><span>PUC-SP · machine learning, estatística aplicada e econometria</span></div></li>
+        <li><span class="when">até 10/2027</span><div><b>Especialização em IA e Big Data</b><span>Instituto de Ciências Matemáticas e de Computação, USP</span></div></li>
+        <li><span class="when">até 12/2027</span><div><b>Especialização em Data Analytics e IA aplicada a negócios</b><span>Fundação de Negócios, Analytics e Tecnologia</span></div></li>
+        <li><span class="when">Certificação</span><div><b>Especialista em Investimentos (CEA)</b><span>Anbima</span></div></li>
+        <li><span class="when">Cursos</span><div><b>R aplicado para Econometria · Estatística aplicada com Python</b><span>Unicamp · 60 h e 30 h</span></div></li>
+      </ul>
+    </div>
+    <div class="skills">
+      <h2 class="sh">Habilidades</h2>
+      <div><h3>Dados e BI</h3><div class="chips"><span class="lv">SQL avançado (PostgreSQL, SQL Server)</span><span class="lv">Power BI avançado</span><span class="lv">Excel avançado</span><span>PowerPoint avançado</span></div></div>
+      <div><h3>Programação</h3><div class="chips"><span class="lv">Python: NumPy, pandas, Matplotlib, Seaborn, Streamlit, Statsmodels</span><span>R: tidyverse, modelr, stargazer, stats, rstan</span></div></div>
+      <div><h3>Machine learning e IA</h3><div class="chips"><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>Keras</span><span>PyTorch</span><span>Hugging Face</span><span>LangChain</span><span>Agentes de IA</span><span>Claude, Codex, Copilot</span></div></div>
+      <div><h3>Cloud e Big Data</h3><div class="chips"><span>PySpark</span><span>Hadoop</span><span>AWS</span><span>Databricks</span></div></div>
+      <div><h3>Automação</h3><div class="chips"><span>Power Automate</span><span>Power Apps</span><span>Selenium</span></div></div>
+      <div><h3>Idiomas</h3><div class="chips"><span>Português nativo</span><span>Inglês avançado</span><span>Espanhol avançado</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Vamos conversar</h2>
+      <p>Aberto a conversas sobre dados, pricing e revenue management. O jeito mais rápido de falar comigo é pelo LinkedIn ou por e-mail.</p>
+    </div>
+    <div class="contact" style="margin-top:0">
+      <a class="pillbtn solid" href="https://www.linkedin.com/in/pablo-romero-cea-862b6220b/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="pillbtn" style="cursor:text;user-select:all">pabletaromero@gmail.com</span>
+    </div>
+    <small>As demonstrações usam companhias fictícias (Alfa, Bravo, Charlie e Ipê Linhas Aéreas) e dados gerados na própria página.</small>
+  </div>
+</footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+/* ================= PERFIL ================= */
+const XP=[
+ {t:'07/26 – atual',co:'Gol Linhas Aéreas',rl:'Analista de Revenue Management',on:true,b:[
+  'Gestão e otimização das estratégias de precificação do cluster de Salvador, com <b>aumento de mais de 10% na rentabilidade</b> dos mercados sob minha responsabilidade.',
+  'Desenvolvimento do <b>Pricing Terminal</b>, automação que reduziu o tempo de reação às movimentações tarifárias da concorrência de 60 para 10 minutos (cerca de 83% menos).',
+  'Web scraping com Python e Selenium para coleta e monitoramento de dados da concorrência; pipelines e automações em Python, SQL, Databricks e Power BI.',
+  'Análises de inteligência competitiva apresentadas à gerência, diretoria e vice-presidência, com métodos estatísticos e econométricos aplicados a demanda e preço.',
+  'Capacitação de analistas e coordenadores em estatística, inteligência artificial e análise de dados.']},
+ {t:'07/24 – 03/26',co:'Syngenta',rl:'Analista de Dados & BI LATAM',b:[
+  'Consolidação e análise dos dados de sustentabilidade de Brasil, México e Colômbia: emissões, água, resíduos e KPIs ambientais.',
+  'Solução de ponta a ponta com Power Apps, SharePoint, Power Automate e Power BI: entrada de dados, ETL, modelo estrela, medidas DAX e atualização automática.',
+  'O dashboard virou a <b>ferramenta oficial de reporte de KPIs ambientais</b> em reuniões regionais e globais.']},
+ {t:'07/24 – atual',co:'DEPE PUC-SP',rl:'Pesquisador associado',on:true,b:[
+  'Responsável pela análise do setor de Serviços no Boletim de Conjuntura Econômica da PUC-SP.',
+  'Monitoramento de atividade, emprego, inflação e desempenho setorial, com análises quantitativas de tendências de curto prazo.']},
+ {t:'07/24 – 12/24',co:'PUC-SP',rl:'Monitoria acadêmica · Macroeconomia II',b:[
+  'Apoio aos alunos em mercados de bens, trabalho e financeiro, economia aberta, câmbio e juros, sob supervisão do Prof. Dr. Rogério César de Souza.']},
+ {t:'10/23 – 03/24',co:'Zoetis',rl:'Estágio em Analytics & CRM',b:[
+  'Gestão da base de CRM, segmentação de clientes e relatórios de performance de campanhas.',
+  'Integração de dados entre Vendas e Marketing com Salesforce e SAP/SPM, junto ao time internacional.']},
+ {t:'03/22 – 07/23',co:'Pirelli',rl:'Estágio em Dados Financeiros',b:[
+  'Análise de apólices, prêmios, sinistros e contratos; apoio a previsões financeiras de seguros e acompanhamento de custos para tesouraria e riscos.']},
+ {t:'11/21 – 03/22',co:'Mundivox',rl:'Estágio em Business Intelligence',b:[
+  'Dashboards em Power BI, relatórios de KPIs e relatórios executivos mensais para a alta gestão, integrando dados de várias fontes.']}
+];
+document.getElementById('boardRows').innerHTML=XP.map((x,i)=>`<details class="brow"${i===0?' open':''}><summary><span class="t">${x.t}</span><span class="co">${x.co}</span><span class="rl">${x.rl}</span><span class="${x.on?'st-on':'st-off'}">${x.on?'Em curso':'Concluído'}</span><span class="chev" aria-hidden="true">›</span></summary><ul>${x.b.map(b=>`<li>${b}</li>`).join('')}</ul></details>`).join('');
+document.getElementById('copyMail').addEventListener('click',()=>{
+  const out=document.getElementById('copied');
+  try{navigator.clipboard.writeText('pabletaromero@gmail.com').then(()=>{out.textContent='E-mail copiado.'},()=>{out.textContent='Não deu para copiar aqui; selecione o endereço.'})}catch(_){out.textContent='Não deu para copiar aqui; selecione o endereço.'}
+});
+}
+</script>
+
+<script>
+{
+/* ================= PRICING HUB ================= */
+const ADVP=[0,4,7,14,21,28,60];
+const CIAS=[
+ {k:'A1',n:'Alfa',c:'var(--a)',cl:'Y T J W P E A U N B O'.split(' '),base:1},
+ {k:'B2',n:'Bravo',c:'var(--b)',cl:'Y B H K M L V X S N Q'.split(' '),base:1.06},
+ {k:'C3',n:'Charlie',c:'var(--c)',cl:'Y A F G H K L M N P Q'.split(' '),base:.95}];
+const ENT={'Sudeste':['CGH-SDU','GRU-CNF','VCP-GIG'],'Nordeste':['GRU-REC','BSB-SSA','FOR-REC'],'Sul':['POA-GIG','CWB-CGH','FLN-GRU']};
+const EST='Flight App Geral // Peak // Diurna // OW // Neutra';
+const st={v:'tar',ent:'Sudeste',mkt:'CGH-SDU',tv:'tar',und:3,arr:true,sel:new Set(),pick:new Set(),fbq:'',c1:''};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:false});
+const pc=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:v<.1?1:0})+'%';
+function rnd(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;return()=>(s=s*16807%2147483647)/2147483647}
+const nova=(b,u,a)=>{const x=b*(1-u/100);return Math.max(0,a?Math.floor(x+1e-9)-1.1:Math.round(x*10)/10)};
+
+function dados(m){
+  const r=rnd(m),f=.8+r()*.5;
+  return CIAS.map(ca=>{
+    const n=ca.cl.length;
+    const linhas=ca.cl.map((cl,i)=>{
+      const col=Math.min(ADVP.length-1,Math.max(0,i-(n-ADVP.length)));
+      const t=Math.round(((n-i)*130+180)*f*ca.base+(r()-.5)*40)+.9;
+      const q=r();const v=q<.15?{t:'up',p:Math.ceil(r()*12)}:q<.3?{t:'dn',p:-Math.ceil(r()*12)}:q<.35?{t:'nw'}:{t:'eq'};
+      return {cl,col,t,v};
+    });
+    const tarifas=[...linhas].sort((a,b)=>b.t-a.t).slice(n-ADVP.length-1,n-1);
+    const ap=tarifas.map(x=>ADVP.map((_,j)=>{const d=Math.abs(j-x.col);return d===0?.35+r()*.3:d===1?r()*.2:d===2&&r()<.4?r()*.08:0}));
+    ADVP.forEach((_,j)=>{const s=ap.reduce((a,row)=>a+row[j],0)||1;ap.forEach(row=>row[j]=row[j]/s)});
+    const fbs=linhas.map(x=>{const fb=x.cl+(x.cl.length>1?'':'0')+['XBG','HUAG','LOW','1BG','0B1'][Math.floor(r()*5)]+Math.ceil(r()*9);const p1=x.t,p2=x.v.t==='up'||x.v.t==='dn'?Math.round(x.t*(1+x.v.p/100))+.9:x.t;return {ca:ca.k,cl:x.cl,fb,adv:ADVP[x.col],p1,p2:x.v.t==='nw'?null:p2}});
+    return {ca,linhas,tarifas,ap,fbs};
+  });
+}
+
+function seg(opts,cur,key){$('#seg').innerHTML=opts.map(([v,t])=>`<button data-s="${key}" data-val="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}
+function dot(ca){return `<span class="dot" style="background:${ca.c}"></span>`}
+
+function vTar(D){
+  seg([['tar','Tarifas'],['var','Variações']],st.tv,'tv');
+  const L=ADVP.length-1;
+  const cell=v=>v.t==='up'?`<span class="up">+${v.p}%</span>`:v.t==='dn'?`<span class="dn">${v.p}%</span>`:v.t==='nw'?'<span class="nw">N</span>':'–';
+  const cols=D.map(({ca,linhas})=>{
+    const rows=linhas.map(l=>{const ini=l.col===L?L-1:l.col,dep=ADVP.length-ini-2;
+      return `<tr><th scope="row">${l.cl}</th>${ini?`<td colspan="${ini}"></td>`:''}<td colspan="2" class="${l.col===L?'r':'l'}">${st.tv==='tar'?fmt(l.t):cell(l.v)}</td>${dep>0?`<td colspan="${dep}"></td>`:''}</tr>`}).join('');
+    return `<div class="card"><h3>${dot(ca)}${ca.n}</h3><div class="est">${EST}</div><table class="esc"><thead><tr><th></th>${ADVP.map(a=>`<th>${a}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`}).join('');
+  return `<p class="hint">${st.tv==='tar'?'Menor tarifa por classe, a partir da antecedência (ADVP) em que a classe passa a valer.':'Captura de hoje contra a anterior: alta, queda, N para tarifa nova.'}</p><div class="cols">${cols}</div>`;
+}
+
+function vApl(D){
+  $('#seg').innerHTML='';
+  const res=D.map(({ca,tarifas,ap})=>({ca,top:ADVP.map((_,j)=>{let b=0,bi=0;ap.forEach((row,i)=>{if(row[j]>b){b=row[j];bi=i}});return {p:b,t:tarifas[bi].t}})}));
+  const A=res[0];
+  const sum=`<div class="card"><div class="scroll"><table class="sum"><thead><tr><th>ADVP</th>${ADVP.map(a=>`<th>${a}</th>`).join('')}</tr></thead><tbody>${res.map(r=>`<tr><td>${dot(r.ca)} <b>${r.ca.n}</b> <span class="lab">mais aplicada</span></td>${r.top.map((x,j)=>{const id=r.ca.k+'|'+j;return `<td><button class="pick" data-pick="${id}" aria-pressed="${st.pick.has(id)}" title="Usar como base">${fmt(x.t)}</button></td>`}).join('')}</tr>${r===A?'':`<tr><td class="lab">${r.ca.n} / Alfa</td>${r.top.map((x,j)=>{const d=x.t/A.top[j].t-1;return `<td><span class="${d<0?'dn':'up'}">${d>0?'+':''}${(d*100).toFixed(1).replace('.',',')}%</span></td>`}).join('')}</tr>`}`).join('')}</tbody></table></div><p class="hint" style="margin-top:6px">Clique numa tarifa para usá-la como base da reação.</p></div>`;
+  const mx=D.map(({ap})=>Math.max(...ap.flat()));
+  const grids=D.map(({ca,tarifas,ap},k)=>`<div class="card"><h3>${dot(ca)}${ca.n}</h3><div class="scroll"><table class="hm"><thead><tr><th>Tarifa</th>${ADVP.map(a=>`<th>${a}</th>`).join('')}</tr></thead><tbody>${tarifas.map((t,i)=>`<tr><td>${fmt(t.t)}</td>${ap[i].map(v=>v?`<td class="c" style="background:color-mix(in srgb,#0e9e86 ${Math.round(25+75*v/mx[k])}%,#ffe2a8)">${pc(v)}</td>`:'<td class="c z"></td>').join('')}</tr>`).join('')}</tbody></table></div></div>`).join('');
+  return sum+reacao(res)+`<div class="cols">${grids}</div>`;
+}
+
+function reacao(res){
+  const itens=[...st.pick].map(id=>{const [k,j]=id.split('|');const r=res.find(x=>x.ca.k===k);return {mk:st.mkt,adv:ADVP[+j],base:r.top[+j].t,src:r.ca.n}});
+  return painel(itens,'Escolha tarifas no resumo acima.');
+}
+
+function painel(itens,vazio){
+  const linhas=itens.map(i=>{const t=nova(i.base,st.und,st.arr);const [o,d]=i.mk.split('-');return [o,d,'OW',i.adv,'FLIGHT APP GERAL',fmt(t),i.src,fmt(i.base)]});
+  st.out=linhas;
+  return `<div class="out"><h3>Reação: ${itens.length} ${itens.length===1?'tarifa':'tarifas'}</h3><div class="row"><label class="hint" for="und">Undercut %</label><input id="und" type="number" min="0" max="50" step="0.5" value="${st.und}" style="width:5.5em;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);font-size:16px"><label class="hint"><input id="arr" type="checkbox" ${st.arr?'checked':''}> Arredondar para baixo e −1,1</label><button class="btn" id="cp" ${itens.length?'':'disabled'}>Copiar layout de publicação</button><button class="btn ghost" id="lp">Limpar</button></div>${itens.length?`<div class="scroll" style="margin-top:8px"><table><thead><tr><th>Origem</th><th>Destino</th><th>Trip</th><th>ADVP</th><th>Flight type</th><th>Tarifa nova</th><th>Base</th></tr></thead><tbody>${linhas.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]}</td><td><b>${l[5]}</b></td><td>${esc(l[6])} ${l[7]}</td></tr>`).join('')}</tbody></table></div>`:`<p class="hint" style="margin-top:6px">${vazio}</p>`}<p class="toast" id="toast" role="status"></p></div>`;
+}
+
+function vFb(D){
+  seg([['','Todos'],...'YBHKMLAQ'.split('').map(c=>[c,'1º = '+c])],st.c1,'c1');
+  const all=D.flatMap(d=>d.fbs);
+  const q=st.fbq.trim().toUpperCase();
+  const rows=all.filter(r=>(!q||r.fb.includes(q))&&(!st.c1||r.fb[0]===st.c1));
+  const ids=rows.map(r=>r.ca+'|'+r.fb);
+  const on=ids.filter(i=>st.sel.has(i)).length;
+  const itens=all.filter(r=>st.sel.has(r.ca+'|'+r.fb)).map(r=>({mk:st.mkt,adv:r.adv,base:r.p2??r.p1,src:r.ca+' '+r.fb}));
+  return `<div class="row"><label class="hint" for="fbq">Fare basis contém</label><input id="fbq" value="${esc(st.fbq)}" placeholder="Ex.: XBG" style="min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);font-size:16px;width:12em"><span class="hint">${rows.length} linhas, ${on} selecionadas</span></div>`+painel(itens,'Marque linhas da tabela para reagir.')+
+  `<div class="card scroll"><table class="fb"><thead><tr><th><input type="checkbox" id="all" aria-label="Selecionar todas" ${on&&on===rows.length?'checked':''}></th><th>Cia</th><th>Fare basis</th><th>Classe</th><th>ADVP</th><th>Captura 1</th><th>Captura 2</th></tr></thead><tbody>${rows.map(r=>{const id=r.ca+'|'+r.fb;const c=CIAS.find(x=>x.k===r.ca);return `<tr class="${st.sel.has(id)?'on':''}"><td><input type="checkbox" data-sel="${esc(id)}" aria-label="Selecionar ${esc(r.fb)}" ${st.sel.has(id)?'checked':''}></td><td>${dot(c)} ${c.n}</td><td><b>${esc(r.fb)}</b></td><td>${r.cl}</td><td>${r.adv}</td><td>${fmt(r.p1)}</td><td>${r.p2==null?'–':fmt(r.p2)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+
+function vRep(){
+  $('#seg').innerHTML='';
+  const R=[['Vendas','Painel de BI'],['Forward','Painel de BI'],['Vendido para voar','Planilha na nuvem'],['Voado','Planilha na nuvem'],['Market share','Painel de BI'],['Índice de preço','Painel de BI'],['Conexões','Painel de BI'],['Pendências','Painel de BI']];
+  return `<p class="hint">Relatórios externos reunidos num só menu.</p><div class="rep">${R.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
+}
+
+function render(){
+  const D=dados(st.mkt);
+  document.querySelectorAll('.hub .nav').forEach(b=>b.setAttribute('aria-current',b.dataset.v===st.v));
+  $('#view').innerHTML=st.v==='tar'?vTar(D):st.v==='apl'?vApl(D):st.v==='fb'?vFb(D):vRep();
+  $('#view').style.display='grid';$('#view').style.gap='14px';
+}
+function filtros(){
+  $('#f-ent').innerHTML=Object.keys(ENT).map(e=>`<option ${e===st.ent?'selected':''}>${e}</option>`).join('');
+  $('#f-mkt').innerHTML=ENT[st.ent].map(m=>`<option ${m===st.mkt?'selected':''}>${m}</option>`).join('');
+}
+
+document.querySelector('.hub .side').addEventListener('click',e=>{const b=e.target.closest('.nav');if(b){st.v=b.dataset.v;render()}});
+$('#f-ent').addEventListener('change',e=>{st.ent=e.target.value;st.mkt=ENT[st.ent][0];st.sel.clear();st.pick.clear();filtros();render()});
+$('#f-mkt').addEventListener('change',e=>{st.mkt=e.target.value;st.sel.clear();st.pick.clear();render()});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[b.dataset.s]=b.dataset.val;render()}});
+$('#view').addEventListener('click',e=>{
+  const p=e.target.closest('.pick');if(p){const id=p.dataset.pick;st.pick.has(id)?st.pick.delete(id):st.pick.add(id);render();return}
+  if(e.target.id==='lp'){st.pick.clear();st.sel.clear();render();return}
+  if(e.target.id==='cp'){const txt=['ORIGEM\tDESTINO\tTRIP_TYPE\tADVP\tFLIGHT_TYPE\tTARIFA NOVA',...st.out.map(l=>l.slice(0,6).join('\t'))].join('\n');
+    const ok=()=>{$('#toast').textContent='Copiado: cole na planilha de publicação.'};
+    try{navigator.clipboard.writeText(txt).then(ok,()=>{$('#toast').textContent='Não foi possível copiar aqui.'})}catch(_){$('#toast').textContent='Não foi possível copiar aqui.'}}
+});
+$('#view').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='und'){st.und=Math.min(50,Math.max(0,+t.value||0));render();return}
+  if(t.id==='arr'){st.arr=t.checked;render();return}
+  if(t.dataset.sel){t.checked?st.sel.add(t.dataset.sel):st.sel.delete(t.dataset.sel);render();return}
+  if(t.id==='all'){const D=dados(st.mkt),q=st.fbq.trim().toUpperCase();D.flatMap(d=>d.fbs).filter(r=>(!q||r.fb.includes(q))&&(!st.c1||r.fb[0]===st.c1)).forEach(r=>{const id=r.ca+'|'+r.fb;t.checked?st.sel.add(id):st.sel.delete(id)});render()}
+});
+$('#view').addEventListener('input',e=>{if(e.target.id==='fbq'){st.fbq=e.target.value;const pos=e.target.selectionStart;render();const i=$('#fbq');i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}});
+
+st.pick.add('A1|2');st.pick.add('B2|4');
+filtros();render();
+}
+</script>
+
+<script>
+{
+/* ================= RADAR DE LOAD FACTOR ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const rnd=mulberry32(20260820);
+const randn=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd());};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pct=(x,c)=>isFinite(x)?(x*100).toFixed(c==null?1:c).replace('.',',')+'%':'–';
+const pp=x=>{if(!isFinite(x))return '–';const v=x*100;return (v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',')+' p.p.';};
+const brl=x=>'R$ '+Math.floor(x).toLocaleString('pt-BR')+',90';
+const int=x=>Math.round(x).toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const median=a=>{if(!a.length)return NaN;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+const byId=id=>document.getElementById(id);
+
+const COLETA=new Date(2026,7,20);
+const ADVP=[90,60,28,21,14,10,7,4,1];
+const CLUSTERS=['BSB','SSA','P2P'];
+const CL_NOME={BSB:'Brasília',SSA:'Salvador',P2P:'Ponto a ponto'};
+const AC={E2:{nome:'E195-E2',cap:136,ob:true},A320:{nome:'A320neo',cap:174,ob:true},ATR:{nome:'ATR 72-600',cap:70,ob:false}};
+const MERCADOS=[
+ {a:'BSB',b:'REC',c:'BSB',ac:'E2',base:620,dur:160},{a:'BSB',b:'FOR',c:'BSB',ac:'A320',base:690,dur:170},
+ {a:'BSB',b:'MAO',c:'BSB',ac:'A320',base:780,dur:185},{a:'BSB',b:'CGB',c:'BSB',ac:'E2',base:540,dur:110},
+ {a:'SSA',b:'CNF',c:'SSA',ac:'E2',base:560,dur:120},{a:'SSA',b:'VCP',c:'SSA',ac:'A320',base:640,dur:140},
+ {a:'SSA',b:'NAT',c:'SSA',ac:'E2',base:480,dur:95},{a:'SSA',b:'AJU',c:'SSA',ac:'ATR',base:390,dur:60},
+ {a:'BEL',b:'STM',c:'P2P',ac:'ATR',base:430,dur:75},{a:'BPS',b:'CNF',c:'P2P',ac:'A320',base:510,dur:80},
+ {a:'VCP',b:'POA',c:'P2P',ac:'E2',base:470,dur:105},{a:'CWB',b:'FLN',c:'P2P',ac:'ATR',base:350,dur:50}];
+const SLOTS=['06:10','07:45','09:20','11:40','13:55','15:15','17:30','19:05','21:50'];
+const refCurve=(c,d)=>{let b=0.30+0.56*Math.exp(-d/22);if(c==='BSB')b+=0.02;if(c==='SSA')b-=0.015;if(c==='P2P')b+=0.06*Math.exp(-d/10)-0.025;return b;};
+const addMin=(h,m)=>{const p=h.split(':');let t=(+p[0])*60+(+p[1])+m;t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
+const fmtDate=dt=>String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0');
+
+const LEGS=[],fnUsed={};
+const flightNo=()=>{let n;do{n=2000+Math.floor(rnd()*7000);}while(fnUsed[n]);fnUsed[n]=1;return 'IP '+n;};
+MERCADOS.forEach(m=>{
+  m.nome=m.a+' ↔ '+m.b;
+  [[m.a,m.b],[m.b,m.a]].forEach(od=>{
+    const freq=2+(rnd()<0.5?1:0);
+    const slots=SLOTS.slice().sort(()=>rnd()-0.5).slice(0,freq).sort();
+    const fns=slots.map(()=>flightNo());
+    ADVP.forEach(d=>{
+      slots.forEach((h,i)=>{
+        const ac=AC[m.ac],cap=ac.cap;
+        const mode=rnd()<0.5?0.14:-0.13;
+        const lf=clamp(refCurve(m.c,d)+mode+randn()*0.06,0.04,1.05);
+        const ob=ac.ob&&rnd()<0.65?Math.floor(rnd()*9):0;
+        const lid=cap+ob,sold=Math.min(lid,Math.round(lf*cap)),rem=lid-sold,lfv=sold/cap;
+        const fare=m.base*(1+1.5*Math.exp(-d/9))*(0.78+0.55*lfv)*(0.92+rnd()*0.16);
+        const dv=new Date(COLETA.getTime()+d*864e5);
+        LEGS.push({voo:fns[i],rota:od[0]+'-'+od[1],mercado:m.nome,c:m.c,ac:ac.nome,advp:d,data:fmtDate(dv),hp:h,hc:addMin(h,m.dur),
+          cap,lid,sold,rem,ob,lf:lfv,tarifa:Math.round(fare/10)*10-0.1,esg:rem===0,ok:true});
+      });
+    });
+  });
+});
+for(let k=0;k<4;k++){const L=LEGS[Math.floor(rnd()*LEGS.length)];L.rem+=3+Math.floor(rnd()*6);L.ok=false;}
+
+const COH={};
+LEGS.forEach(l=>{if(!l.ok)return;const key=l.c+'|'+l.advp;const o=COH[key]||(COH[key]={s:0,c:0});o.s+=l.sold;o.c+=l.cap;});
+Object.values(COH).forEach(o=>{o.lf=o.s/o.c;});
+CLUSTERS.forEach(c=>{const ref=COH[c+'|1'].lf;ADVP.forEach(d=>{COH[c+'|'+d].fator=COH[c+'|'+d].lf/ref;});});
+LEGS.forEach(l=>{const co=COH[l.c+'|'+l.advp];l.esperado=co.lf;l.gap=l.lf-co.lf;});
+const OK=LEGS.filter(l=>l.ok);
+
+byId('rdStats').innerHTML=[[int(LEGS.length),'pernas na coleta fictícia'],[String(MERCADOS.length*2),'rotas em 3 clusters'],['130','testes automatizados']]
+  .map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('');
+
+/* dica flutuante */
+const tip=byId('tip');
+document.addEventListener('pointermove',e=>{
+  const t=e.target.closest&&e.target.closest('[data-tip]');
+  if(!t){tip.hidden=true;return;}
+  tip.innerHTML=t.getAttribute('data-tip');tip.hidden=false;
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+  if(x+w>window.innerWidth-8)x=e.clientX-w-14;if(y+h>window.innerHeight-8)y=e.clientY-h-14;
+  tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';
+});
+
+/* inspetor */
+const pick=f=>{const c=OK.filter(f);return c[Math.floor(rnd()*c.length)];};
+const samples=[pick(l=>l.ob>4&&l.lf>0.7&&l.lf<0.9&&l.advp<=10),pick(l=>l.esg),pick(l=>l.lf<0.3),pick(l=>l.ac==='ATR 72-600'&&l.lf>0.6)].filter(Boolean);
+let inspI=0;
+const picker=byId('inspPicker');
+picker.innerHTML=samples.map((l,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${l.voo} · ${l.rota}</button>`).join('');
+picker.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inspI=+b.dataset.i;
+  picker.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderInsp();});
+byId('corrupt').addEventListener('change',renderInsp);
+function renderInsp(){
+  const l=samples[inspI];if(!l)return;
+  const bad=byId('corrupt').checked,sold=bad?l.sold+7:l.sold;
+  byId('inspCode').innerHTML=
+    `<span class="d">&lt;!-- ${esc(l.voo)} · ${esc(l.rota)} · ${l.data} ${l.hp} · ${esc(l.ac)} · D-${l.advp} --&gt;</span>\n`+
+    `<span class="d">&lt;div class="flight-card__info"</span>\n`+
+    `  <span class="k">data-leg-capacity</span>=<span class="v">"${l.cap}"</span>\n`+
+    `  <span class="k">data-leg-lid</span>=<span class="v">"${l.lid}"</span>\n`+
+    `  <span class="k">data-leg-sold</span>=<span class="v">"${sold}"</span>${bad?'   <span class="d">← lido errado</span>':''}\n`+
+    `  <span class="k">data-leg-remaining-seats</span>=<span class="v">"${l.rem}"</span><span class="d">&gt;</span>`;
+  const ok=sold+l.rem===l.lid;
+  byId('inspMetrics').innerHTML=[['load_factor',pct(sold/l.cap)],['load_factor_lid',pct(sold/l.lid)],['overbooking',(l.lid-l.cap)+' assentos']]
+    .map(m=>`<div class="metric"><small>${m[0]}</small><b class="num">${m[1]}</b></div>`).join('');
+  byId('inspBadge').innerHTML=ok?`<span class="badge ok">✓ ${sold} + ${l.rem} = ${l.lid} · consistente</span>`:`<span class="badge fail">✕ ${sold} + ${l.rem} ≠ ${l.lid} · fora da análise</span>`;
+}
+renderInsp();
+
+/* decodificador */
+const DEL='\x7f';
+const journeyKey=legs=>legs.map((g,i)=>g.voo.replace(' ',i?'~':DEL)+DEL+' ~'+(i?DEL:'~')+g.o+(i?'~':DEL)+g.dt1+(i?DEL:'~')+g.d+(i?'~':DEL)+g.dt2+'~').join(DEL+'^');
+const ITINS=[
+  [{voo:'IP 3120',o:'BSB',d:'VCP',dt1:'08/27/2026 06:10',dt2:'08/27/2026 07:50'},{voo:'IP 4471',o:'VCP',d:'SSA',dt1:'08/27/2026 09:05',dt2:'08/27/2026 11:25'}],
+  [{voo:'IP 2286',o:'BEL',d:'STM',dt1:'09/03/2026 13:55',dt2:'09/03/2026 15:10'}],
+  [{voo:'IP 5102',o:'CWB',d:'VCP',dt1:'09/18/2026 07:45',dt2:'09/18/2026 08:50'},{voo:'IP 6630',o:'VCP',d:'BSB',dt1:'09/18/2026 10:20',dt2:'09/18/2026 11:55'},{voo:'IP 3391',o:'BSB',d:'MAO',dt1:'09/18/2026 13:30',dt2:'09/18/2026 15:35'}]];
+let b64i=0;
+const showB64=()=>{byId('b64In').textContent=btoa(journeyKey(ITINS[b64i]));byId('b64Out').hidden=true;};
+function decodeB64(){
+  const dec=atob(byId('b64In').textContent);
+  byId('b64Raw').textContent=dec.split(DEL).join('␡');
+  const parts=dec.split('^');
+  const mins=s=>{const q=s[5].split(':');return (+q[0])*60+(+q[1]);};
+  const html=parts.map((p,i)=>{
+    const fm=p.match(/([A-Z]{2})[\x7f~](\d{3,4})/);const re=/([A-Z]{3})[\x7f~](\d\d)\/(\d\d)\/(\d{4}) (\d\d:\d\d)/g,a=[];let m;
+    while((m=re.exec(p)))a.push(m);
+    if(!fm||a.length<2)return '';
+    const v=mins(a[1])-mins(a[0]);
+    return `<div class="leg"><span class="fn">${fm[1]} ${fm[2]}</span><span><span class="route">${a[0][1]} → ${a[1][1]}</span><br><small>${a[0][2]}/${a[0][3]} · ${a[0][5]} – ${a[1][5]} · ${Math.floor(v/60)}h${String(v%60).padStart(2,'0')}</small></span><small>perna ${i+1} de ${parts.length}</small></div>`;
+  }).join('');
+  const n=parts.length-1;
+  const ids=parts.map(p=>{const f=p.match(/([A-Z]{2})[\x7f~](\d+)/);return f[1]+f[2];}).join('|');
+  byId('b64Legs').innerHTML=html+`<p class="k-sm">${n?n+(n>1?' conexões':' conexão')+` · voos_itinerario = <code>${ids}</code>`:'Voo direto · paradas = 0'}</p>`;
+  byId('b64Out').hidden=false;
+}
+byId('b64Go').addEventListener('click',decodeB64);
+byId('b64Other').addEventListener('click',()=>{b64i=(b64i+1)%ITINS.length;showB64();});
+showB64();
+
+/* painel */
+const state={cluster:'all',mkt:'all',sort:'lf',dir:-1,q:''};
+const CVAR={BSB:'var(--c-bsb)',SSA:'var(--c-ssa)',P2P:'var(--c-p2p)'};
+const chips=byId('clusterChips');
+chips.innerHTML=[['all','Todos'],...CLUSTERS.map(c=>[c,c+' · '+CL_NOME[c]])].map(o=>
+  `<button type="button" class="chip" data-c="${o[0]}" aria-pressed="${o[0]==='all'}">${o[0]!=='all'?`<span class="dot" style="background:${CVAR[o[0]]}"></span>`:''}${o[1]}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cluster=b.dataset.c;state.mkt='all';
+  chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fillMkt();render();});
+const mktSel=byId('mktSel');
+function fillMkt(){
+  const ms=MERCADOS.filter(m=>state.cluster==='all'||m.c===state.cluster);
+  mktSel.innerHTML='<option value="all">Todos os mercados</option>'+ms.map(m=>`<option value="${m.nome}">${m.nome}</option>`).join('');
+  mktSel.value=state.mkt;
+}
+mktSel.addEventListener('change',()=>{state.mkt=mktSel.value;render();});
+byId('legSearch').addEventListener('input',e=>{state.q=e.target.value.trim().toUpperCase();renderTable(filtered());});
+const filtered=()=>OK.filter(l=>(state.cluster==='all'||l.c===state.cluster)&&(state.mkt==='all'||l.mercado===state.mkt));
+function render(){const v=filtered();renderKpis(v);renderLine(v);renderHist(v);renderHeat(v);renderScatter(v);renderTable(v);}
+
+function renderKpis(v){
+  const cap=sum(v,l=>l.cap),sold=sum(v,l=>l.sold),lid=sum(v,l=>l.lid);
+  const esp=sum(v,l=>l.esperado*l.cap)/cap,lf=sold/cap,gap=lf-esp;
+  const acima=v.filter(l=>l.lf>=0.9).length/v.length,tm=median(v.map(l=>l.tarifa));
+  const note=(state.cluster==='all'&&state.mkt==='all')?'≈ 0 no agregado, por construção':(gap<-0.03?'atrás da curva':gap>0.03?'à frente da curva':'dentro da curva');
+  byId('kpis').innerHTML=[['Load factor',pct(lf),int(sold)+' de '+int(cap)+' assentos'],['LF sobre o lid',pct(sold/lid),'estoque autorizado: '+int(lid)],
+    ['Gap vs. curva',pp(gap),note],['Pernas ≥ 90%',pct(acima,0),v.length+' pernas consistentes'],['Tarifa mediana',brl(tm),'menor tarifa por perna']]
+    .map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+}
+function renderLine(v){
+  const W=560,H=260,ml=40,mr=14,mt=12,mb=30,iw=W-ml-mr,ih=H-mt-mb;
+  const x=i=>ml+iw*i/(ADVP.length-1),y=p=>mt+ih*(1-p);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de load por cluster">`;
+  [0,.25,.5,.75,1].forEach(p=>{s+=`<line class="grid-line" x1="${ml}" x2="${W-mr}" y1="${y(p)}" y2="${y(p)}"/><text x="${ml-6}" y="${y(p)+4}" text-anchor="end">${p*100}%</text>`;});
+  ADVP.forEach((d,i)=>{s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle">D-${d}</text>`;});
+  const lg=[];
+  CLUSTERS.forEach(c=>{
+    const on=state.cluster==='all'||state.cluster===c;
+    const pts=ADVP.map((d,i)=>[x(i),y(COH[c+'|'+d].lf),COH[c+'|'+d]]);
+    s+=`<polyline fill="none" stroke="${CVAR[c]}" stroke-width="${on?2.5:1.5}" stroke-opacity="${on?1:.25}" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+    pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?(i===pts.length-1?5:3.5):2.5}" fill="${CVAR[c]}" fill-opacity="${on?1:.25}" stroke="var(--card)" stroke-width="1.5" data-tip="<b>${c} · D-${ADVP[i]}</b><br>LF ${pct(p[2].lf)}<br>fator da curva ${p[2].fator.toFixed(2).replace('.',',')}"/>`;});
+    lg.push(`<span><i style="background:${CVAR[c]};opacity:${on?1:.3}"></i>${c} · ${CL_NOME[c]}</span>`);
+  });
+  if(state.mkt!=='all'){
+    const pts=[];
+    ADVP.forEach((d,i)=>{const g=v.filter(l=>l.advp===d);if(!g.length)return;const lf=sum(g,l=>l.sold)/sum(g,l=>l.cap);pts.push([x(i),y(lf),d,lf]);});
+    s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+    pts.forEach(p=>{s+=`<rect x="${p[0]-4}" y="${p[1]-4}" width="8" height="8" fill="var(--ink)" data-tip="<b>${esc(state.mkt)} · D-${p[2]}</b><br>LF ${pct(p[3])}"/>`;});
+    lg.push(`<span><i style="background:var(--ink)"></i>${esc(state.mkt)} (tracejado)</span>`);
+  }
+  byId('chLine').innerHTML=s+'</svg>';byId('lgLine').innerHTML=lg.join('');
+}
+function renderHist(v){
+  const W=560,H=260,ml=34,mr=10,mt=12,mb=30,iw=W-ml-mr,ih=H-mt-mb;
+  const lo=-45,hi=45,step=5,n=(hi-lo)/step,bins=new Array(n).fill(0);
+  v.forEach(l=>{const g=clamp(l.gap*100,lo,hi-0.001);bins[Math.floor((g-lo)/step)]++;});
+  const top=Math.ceil((Math.max(...bins)||1)/10)*10||10,bw=iw/n;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribuição do gap versus curva">`;
+  [0,.5,1].forEach(p=>{const yy=mt+ih*(1-p);s+=`<line class="grid-line" x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}"/><text x="${ml-6}" y="${yy+4}" text-anchor="end">${Math.round(top*p)}</text>`;});
+  bins.forEach((c,i)=>{
+    const a=lo+i*step,mid=a+step/2;
+    const col=mid<-10?'var(--neg2)':mid<-3?'var(--neg)':mid<=3?'var(--mid)':mid<=10?'var(--pos)':'var(--pos2)';
+    const h=ih*c/top;
+    s+=`<rect x="${ml+i*bw+1}" y="${mt+ih-h}" width="${bw-2}" height="${Math.max(h,0)}" rx="2" fill="${col}" data-tip="${a>0?'+':''}${a} a ${a+step>0?'+':''}${a+step} p.p.<br><b>${c} pernas</b>"/>`;
+  });
+  [-40,-20,0,20,40].forEach(t=>{s+=`<text x="${ml+iw*(t-lo)/(hi-lo)}" y="${H-10}" text-anchor="middle">${t>0?'+':''}${t}</text>`;});
+  const zx=ml+iw*(0-lo)/(hi-lo);
+  s+=`<line class="axis-line" x1="${zx}" x2="${zx}" y1="${mt}" y2="${mt+ih}" stroke-dasharray="3 3"/>`;
+  byId('chHist').innerHTML=s+'</svg>';
+}
+const RAMP=['#e6f0fc','#cde2fb','#b7d3f6','#9ec5f4','#86b6ef','#6da7ec','#5598e7','#3987e5','#2a78d6','#256abf','#1c5cab','#184f95','#104281','#0d366b'];
+function renderHeat(v){
+  const ms=[];v.forEach(l=>{if(!ms.includes(l.mercado))ms.push(l.mercado);});
+  const mOf=n=>MERCADOS.find(m=>m.nome===n);
+  ms.sort((a,b)=>CLUSTERS.indexOf(mOf(a).c)-CLUSTERS.indexOf(mOf(b).c)||a.localeCompare(b));
+  const cw=44,rh=22,lw=92,W=lw+cw*ADVP.length+4,H=rh*ms.length+26;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W,440)}px" role="img" aria-label="Load factor por mercado e antecedência">`;
+  ADVP.forEach((d,i)=>{s+=`<text x="${lw+cw*i+cw/2}" y="12" text-anchor="middle">D-${d}</text>`;});
+  ms.forEach((m,r)=>{
+    const yy=20+r*rh;
+    s+=`<rect x="0" y="${yy+6}" width="3" height="${rh-10}" fill="${CVAR[mOf(m).c]}"/><text x="8" y="${yy+rh/2+4}" style="fill:var(--soft)">${m}</text>`;
+    ADVP.forEach((d,i)=>{
+      const g=v.filter(l=>l.mercado===m&&l.advp===d);if(!g.length)return;
+      const lf=sum(g,l=>l.sold)/sum(g,l=>l.cap),idx=clamp(Math.round(lf*(RAMP.length-1)),0,RAMP.length-1);
+      s+=`<g data-tip="<b>${m} · D-${d}</b><br>LF ${pct(lf)} · ${g.length} pernas"><rect x="${lw+cw*i+1}" y="${yy+1}" width="${cw-2}" height="${rh-2}" rx="3" fill="${RAMP[idx]}"/><text x="${lw+cw*i+cw/2}" y="${yy+rh/2+4}" text-anchor="middle" style="fill:${idx>=7?'#ffffff':'#0b0b0b'};font-size:10px">${Math.round(lf*100)}</text></g>`;
+    });
+  });
+  byId('chHeat').innerHTML=s+'</svg>';
+}
+function renderScatter(v){
+  const W=560,H=260,ml=58,mr=12,mt=12,mb=30,iw=W-ml-mr,ih=H-mt-mb;
+  const topT=Math.ceil(Math.max(...OK.map(l=>l.tarifa))/500)*500;
+  const x=p=>ml+iw*p/1.05,y=t=>mt+ih*(1-t/topT);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tarifa versus ocupação">`;
+  for(let t=0;t<=topT;t+=500){if(topT>3000&&t%1000)continue;s+=`<line class="grid-line" x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}"/><text x="${ml-6}" y="${y(t)+4}" text-anchor="end">R$ ${t.toLocaleString('pt-BR')}</text>`;}
+  [0,.25,.5,.75,1].forEach(p=>{s+=`<text x="${x(p)}" y="${H-10}" text-anchor="middle">${p*100}%</text>`;});
+  v.forEach(l=>{s+=`<circle cx="${x(Math.min(l.lf,1.05)).toFixed(1)}" cy="${y(l.tarifa).toFixed(1)}" r="3.6" fill="${CVAR[l.c]}" fill-opacity=".7" data-tip="<b>${l.voo} · ${l.rota}</b><br>${l.data} ${l.hp} · D-${l.advp}<br>LF ${pct(l.lf)} · ${brl(l.tarifa)}"/>`;});
+  byId('chScatter').innerHTML=s+'</svg>';
+  byId('lgScatter').innerHTML=CLUSTERS.filter(c=>state.cluster==='all'||state.cluster===c).map(c=>`<span><i style="background:${CVAR[c]}"></i>${c}</span>`).join('');
+}
+const COLS=[['voo','Voo'],['data','Partida'],['rota','Rota'],['advp','ADVP',1],['ac','Aeronave'],['cap','Cap.',1],['lid','Lid',1],['sold','Vend.',1],['lf','LF',1],['gap','Gap',1],['tarifa','Tarifa',1]];
+function statusPill(g){let c,t;
+  if(g<-0.10){c='var(--neg2)';t='muito abaixo';}else if(g<-0.03){c='var(--neg)';t='abaixo';}else if(g<=0.03){c='var(--soft)';t='na curva';}else if(g<=0.10){c='var(--pos)';t='acima';}else{c='var(--pos2)';t='muito acima';}
+  return `<span class="pill" style="color:${c};border:1px solid ${c}">${pp(g)}</span> <span style="font-size:13px;color:var(--muted)">${t}</span>`;}
+function renderTable(v){
+  const rows=v.filter(l=>!state.q||(l.voo+' '+l.rota+' '+l.mercado).toUpperCase().includes(state.q));
+  const key=state.sort,dir=state.dir;
+  rows.sort((a,b)=>{const A=a[key],B=b[key];return (typeof A==='string'?A.localeCompare(B):A-B)*dir;});
+  const head='<thead><tr>'+COLS.map(c=>{const on=state.sort===c[0];return `<th class="${c[2]?'r':''}" aria-sort="${on?(state.dir>0?'ascending':'descending'):'none'}"><button type="button" data-k="${c[0]}">${c[1]}${on?(state.dir>0?' ↑':' ↓'):''}</button></th>`;}).join('')+'</tr></thead>';
+  const body=rows.slice(0,14).map(l=>`<tr><td style="font-family:var(--f-mono)">${l.voo}</td><td>${l.data} ${l.hp}</td><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${CVAR[l.c]};margin-right:6px"></span>${l.rota}</td><td class="r">D-${l.advp}</td><td>${l.ac}</td><td class="r">${l.cap}</td><td class="r">${l.lid}</td><td class="r">${l.sold}</td><td class="r"><b>${pct(l.lf)}</b>${l.esg?' <span class="pill" style="color:var(--bad);border:1px solid var(--bad)">esgotada</span>':''}</td><td class="r">${statusPill(l.gap)}</td><td class="r">${brl(l.tarifa)}</td></tr>`).join('');
+  byId('legTable').innerHTML=head+'<tbody>'+(body||'<tr><td colspan="11" style="color:var(--muted)">Nenhuma perna com esse termo. Tente um código de voo (IP 3…) ou uma rota (BSB-REC).</td></tr>')+'</tbody>';
+  byId('legCount').textContent=`Mostrando ${Math.min(14,rows.length)} de ${rows.length} pernas · ${LEGS.length-OK.length} pernas com ocupação inconsistente ficaram fora`;
+}
+byId('legTable').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+  if(state.sort===k)state.dir*=-1;else{state.sort=k;state.dir=['voo','rota','data','ac'].includes(k)?1:-1;}renderTable(filtered());});
+fillMkt();render();
+}
+</script>
+</body>
+</html>
